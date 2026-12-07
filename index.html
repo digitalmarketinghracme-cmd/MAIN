@@ -256,4 +256,25 @@ show(location.hash.slice(1));
 })();
 </script>
 
+<style>
+#kv{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px}
+#kv.on{display:flex}
+#kv div{width:100%;max-width:960px;text-align:right}
+#kv video{width:100%;max-height:80vh;background:#000}
+#kv button{background:#fff;color:#000;border:0;border-radius:4px;padding:8px 16px;margin-bottom:8px;cursor:pointer}
+.kb{cursor:pointer}
+</style>
+<div id="kv" role="dialog" aria-modal="true" aria-label="Kinco video"><div><button type="button">✕ Close</button><video controls playsinline preload="none" src="kinco.mp4"></video></div></div>
+<script>
+(function(){
+var m=document.getElementById('kv'),v=m.querySelector('video');
+function open(){m.classList.add('on');v.currentTime=0;var p=v.play();if(p)p.catch(function(){})}
+function close(){m.classList.remove('on');v.pause()}
+document.querySelectorAll('#bd img[alt="Kinco logo"]').forEach(function(i){var c=i.parentNode;c.classList.add('kb');c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('click',open);c.addEventListener('keydown',function(e){if(e.key==='Enter')open()})});
+document.querySelectorAll('#mq span').forEach(function(s){if(s.textContent==='Kinco'){s.classList.add('kb');s.addEventListener('click',open)}});
+m.addEventListener('click',function(e){if(e.target===m||e.target.tagName==='BUTTON')close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+window.addEventListener('hashchange',close);
+})();
+</script>
 </body></html>
